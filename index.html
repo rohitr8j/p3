@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Little Letter to India — Editorial Grid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Devanagari:wght@300;400;500&family=Reenie+Beanie&family=Space+Grotesk:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Subtle SVG filter & ragged torn-paper clip-paths -->
+    <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+      <defs>
+        <clipPath id="torn-square" clipPathUnits="objectBoundingBox">
+          <path d="M0.02,0.01 L0.18,0.005 L0.22,0.02 L0.45,0.004 L0.68,0.015 L0.88,0.003 L0.98,0.012 L0.995,0.22 L0.985,0.48 L0.996,0.74 L0.988,0.98 L0.82,0.994 L0.58,0.985 L0.34,0.996 L0.12,0.988 L0.015,0.992 L0.004,0.76 L0.016,0.52 L0.005,0.26 Z" />
+        </clipPath>
+        <clipPath id="torn-note" clipPathUnits="objectBoundingBox">
+          <path d="M0.015,0.03 L0.28,0.01 L0.55,0.025 L0.84,0.008 L0.985,0.028 L0.992,0.38 L0.978,0.72 L0.99,0.97 L0.74,0.99 L0.46,0.975 L0.18,0.992 L0.01,0.968 L0.02,0.62 L0.008,0.28 Z" />
+        </clipPath>
+      </defs>
+    </svg>
+
+    <div id="app"></div>
+
+    <!-- Floating Menu Toggle Button (bottom-right, matching Obys signature) -->
+    <button
+      id="menu-toggle"
+      class="menu-fab"
+      type="button"
+      aria-label="Open navigation index"
+      aria-expanded="false"
+    >
+      <span class="menu-fab-lines" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+
+    <!-- Full-Screen 4-Column Index Overlay (1 9 4 7 / 2 0 2 6) -->
+    <div id="nav-overlay" class="nav-overlay" aria-hidden="true">
+      <div class="nav-grid">
+        <div class="nav-col">
+          <div class="nav-digit">1</div>
+          <div class="nav-center">
+            <button class="nav-tab is-active" data-view="index">Index</button>
+          </div>
+          <div class="nav-digit">2</div>
+        </div>
+        <div class="nav-col">
+          <div class="nav-digit">9</div>
+          <div class="nav-center">
+            <button class="nav-tab" data-view="archive">Archive</button>
+          </div>
+          <div class="nav-digit">0</div>
+        </div>
+        <div class="nav-col">
+          <div class="nav-digit">4</div>
+          <div class="nav-center">
+            <button class="nav-tab" data-view="story">Story</button>
+          </div>
+          <div class="nav-digit">2</div>
+        </div>
+        <div class="nav-col">
+          <div class="nav-digit">7</div>
+          <div class="nav-center">
+            <button id="menu-close" class="nav-close-btn" type="button" aria-label="Close navigation">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M5 5L19 19M19 5L5 19" />
+              </svg>
+            </button>
+          </div>
+          <div class="nav-digit">6</div>
+        </div>
+      </div>
+
+      <!-- Dynamic sub-drawer inside overlay for Index / Archive / Story -->
+      <div id="nav-panel" class="nav-panel"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
